@@ -28,15 +28,16 @@
   <p class="date">Effective date: December 15, 2026</p>
 
   <div class="summary"><p><strong>In short:</strong> we (the developer) run no servers and do not collect personal
-  data ourselves. The game has no accounts of its own and no analytics. Three Google services do their part, each under
+  data ourselves. The game has no accounts of its own and no analytics service of ours. Three Google services do their part, each under
   Google's own privacy policy:</p>
   <ul>
     <li><strong>Google Play</strong> handles the optional purchases; we never see your payment details (see
     <a href="#purchases">Purchases</a>).</li>
     <li><strong>Google Play Games</strong>, if you are signed in, keeps a copy of your progress for a new phone and shows
     your Play Games name and season points in the season ranking (see <a href="#playgames">Google Play Games</a>).</li>
-    <li><strong>Google AdMob</strong> shows an optional video ad only when you tap a reward button, and receives some
-    device data to do so (see <a href="#ads">Advertising</a>).</li>
+    <li><strong>Google AdMob</strong> shows an optional video ad only when you tap a reward button. To have one ready,
+    it checks your ad consent and loads an ad when the game starts, and receives some device data to do so (see
+    <a href="#ads">Advertising</a>).</li>
   </ul></div>
 
   <h2>Who we are</h2>
@@ -47,12 +48,16 @@
   <p>The game does not ask for your name, email, contacts, photos or any other personal information, and it sends
   nothing about you to servers of ours (we have none). Data leaves your device only through the Google services below:</p>
   <ul>
-    <li>to <strong>Google Play</strong> when you buy something: your purchase and the purchase history Google Play keeps
-    for your account (<a href="#purchases">Purchases</a>);</li>
-    <li>to <strong>Google Play Games</strong> when you are signed in: your saved progress and your season points
+    <li><strong>Google Play</strong>: when the game starts or comes back to the screen, it asks Google Play for the
+    prices and for what you already own; when you buy something, Google Play handles the purchase and keeps it in your
+    account's purchase history (<a href="#purchases">Purchases</a>);</li>
+    <li><strong>Google Play Games</strong>, when you are signed in: your saved progress and your season points
     (<a href="#playgames">Google Play Games</a>);</li>
-    <li>to <strong>Google AdMob</strong> when an ad is loaded or shown (<a href="#ads">Advertising</a>).</li>
+    <li><strong>Google AdMob</strong>, when the game starts and whenever an ad is loaded or shown, even if you never
+    watch one (<a href="#ads">Advertising</a>).</li>
   </ul>
+  <p>Google Play Games and the AdMob SDK also collect usage and diagnostic information of their own (for example app
+  launches, crashes and performance) for analytics and to run and improve their services, under Google's policies.</p>
   <p>What reaches us is only what Google shows every developer in the Google Play Console: orders (see
   <a href="#purchases">Purchases</a>) and anonymous, aggregated statistics. If you write to us, we also have your
   email (see <a href="#contact">Contact and problem reports</a>).</p>
@@ -88,15 +93,18 @@
 
   <h2 id="ads">Advertising</h2>
   <p>Grid Spark can show <strong>rewarded video ads</strong>: an ad plays only when you tap a button that offers an
-  in-game reward for watching it. There are no banners and no ads that appear on their own. Ads are served by
+  in-game reward for watching it. There are no banners and no ads that appear on their own. So that an ad is ready
+  when you want one, the game starts the AdMob SDK at launch: Google checks your ad consent status and, where it is
+  allowed, the SDK loads an ad in the background, even if you never watch one or own the Keeper's Lantern. Ads are served by
   <strong>Google AdMob</strong> (Google LLC / Google Ireland Limited), using the Google Mobile Ads SDK.</p>
   <p>To show, limit and measure ads and to prevent fraud, the AdMob SDK collects and sends to Google:</p>
   <ul>
-    <li>the device's advertising ID and other device identifiers;</li>
-    <li>approximate location derived from your IP address;</li>
+    <li>the device's advertising ID and other device and app identifiers;</li>
+    <li>your IP address and the approximate location derived from it;</li>
     <li>device and app information (for example model, operating system, language, app version);</li>
     <li>ad interactions (for example whether an ad was shown, watched to the end or tapped);</li>
-    <li>diagnostic data (for example ad loading errors and performance).</li>
+    <li>app activity (for example app launches) and diagnostic data (for example crash logs, ad loading errors and
+    performance), which Google also uses for analytics.</li>
   </ul>
   <p>The data is encrypted in transit. Google handles it under its own policies: see
   <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use
@@ -105,10 +113,14 @@
   <p><strong>Your choices.</strong> If you are in the European Economic Area, the UK or Switzerland, the game asks for
   your consent through Google's consent form before personalised ads can be shown, and you can change your choice at any
   time with <em>Privacy choices</em> in the game's settings. Everywhere, you can reset or delete your advertising ID or
-  opt out of personalised ads in Android settings. Ads in the game are limited to content suitable for teens.</p>
+  opt out of personalised ads in Android settings. Ads in the game are limited to content suitable for teens. The game
+  is for ages 13 and older and does not check your age: it tells AdMob that its players are not children and are of the
+  age of digital consent, so in the EEA, the UK and Switzerland your answer in Google's consent form decides whether ads
+  are personalised.</p>
 
   <h2>Analytics and selling data</h2>
-  <p>Grid Spark contains no analytics or tracking SDKs of its own. We do not sell your data.</p>
+  <p>Grid Spark contains no analytics or tracking SDK of its own and we run no analytics service. The Google services
+  above collect usage and diagnostic data for their own analytics, as described. We do not sell your data.</p>
 
   <h2>Google Play</h2>
   <p>You download the game from Google Play. Google may collect information such as crash reports and app performance
@@ -133,8 +145,10 @@
   Android may sign you in to Google Play Games automatically, or you can tap the game's sign-in button. You can play
   the whole game without it. When you are signed in:</p>
   <ul>
-    <li><strong>Sign-in.</strong> The game learns your Play Games player id and Play Games name from Google. It uses
-    them only to mark your own row in the ranking; it never sees your real name or email.</li>
+    <li><strong>Sign-in.</strong> The game learns your Play Games player id from Google. With the ranking it also
+    receives the Play Games player ids and names of the players in it, and uses them to show the ranking, to tell players
+    apart and to find your own row. It does not ask for your Google Account name or email (your Play Games name is the
+    one you chose, which may be a real name if you set it so).</li>
     <li><strong>Saved progress</strong> (Google Play Games Saved Games). The game keeps a copy of your game progress
     (for example heroes, items, teams, campaign, the tutorial, a run in progress, Chronicle progress, and what you
     bought with its purchase codes) in your Google Play Games account, so you can get
@@ -149,6 +163,20 @@
   does to all developers. You can delete your saved progress and your Play Games data for this game, or your whole
   Play Games profile, in Google Play Games settings (or at
   <a href="https://myaccount.google.com/">myaccount.google.com</a>).</p>
+
+  <h2>Keeping and deleting your data</h2>
+  <p>Your progress and purchase records stay on the phone and in Play Games saved progress until you delete them; the
+  purchase codes stay there even after a refund. To remove your progress completely, clear the game's data (or
+  uninstall it) on each of your phones and delete the game's data in Google Play Games settings. If you keep playing
+  while signed in on a phone that still has progress, the game will make a new cloud copy from it. Purchase history
+  stays in your Google Account under Google's rules; order records in the Play Console are kept as long as tax and
+  accounting rules require.</p>
+
+  <h2>Security</h2>
+  <p>The game's files are kept in Android's app-private storage, which other apps cannot read. Everything the game
+  sends to Google (purchases, Play Games saved progress and ranking, ads) travels encrypted over HTTPS. Letters you send
+  us and order records are kept only in our own Google accounts and are seen only by the
+  developer.</p>
 
   <h2>Children</h2>
   <p>Grid Spark is not directed at children under 13, and its Google Play audience is 13 and older. We do not
