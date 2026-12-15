@@ -48,8 +48,9 @@
   <p>The game does not ask for your name, email, contacts, photos or any other personal information, and it sends
   nothing about you to servers of ours (we have none). Data leaves your device only through the Google services below:</p>
   <ul>
-    <li><strong>Google Play</strong>: when the game starts or comes back to the screen, it asks Google Play for the
-    prices and for what you already own; when you buy something, Google Play handles the purchase and keeps it in your
+    <li><strong>Google Play</strong>: when the game starts, it asks Google Play for the prices and for what you
+    already own; when it comes back to the screen, it normally checks again what you own and asks for any prices it
+    is still missing; when you buy something, Google Play handles the purchase and keeps it in your
     account's purchase history (<a href="#purchases">Purchases</a>);</li>
     <li><strong>Google Play Games</strong>, when you are signed in: your saved progress and your season points
     (<a href="#playgames">Google Play Games</a>);</li>
@@ -99,7 +100,10 @@
   <strong>Google AdMob</strong> (Google LLC / Google Ireland Limited), using the Google Mobile Ads SDK.</p>
   <p>To show, limit and measure ads and to prevent fraud, the AdMob SDK collects and sends to Google:</p>
   <ul>
-    <li>the device's advertising ID and other device and app identifiers;</li>
+    <li>the device's advertising ID and other device and app identifiers, and, where applicable, identifiers of a
+    signed-in account;</li>
+    <li>the App Set ID, which Google uses for analytics and fraud prevention, not for ad personalisation or ad
+    measurement;</li>
     <li>your IP address and the approximate location derived from it;</li>
     <li>device and app information (for example model, operating system, language, app version);</li>
     <li>ad interactions (for example whether an ad was shown, watched to the end or tapped);</li>
@@ -115,8 +119,9 @@
   time with <em>Privacy choices</em> in the game's settings. Everywhere, you can reset or delete your advertising ID or
   opt out of personalised ads in Android settings. Ads in the game are limited to content suitable for teens. The game
   is for ages 13 and older and does not check your age: it tells AdMob that its players are not children and are of the
-  age of digital consent, so in the EEA, the UK and Switzerland your answer in Google's consent form decides whether ads
-  are personalised.</p>
+  age of digital consent, so in the EEA, the UK and Switzerland your answer in Google's consent form decides whether later ad
+  requests may be personalised, within Google's own other limits. An ad that was already loaded before you changed
+  your choice may still reflect your earlier choice.</p>
 
   <h2>Analytics and selling data</h2>
   <p>Grid Spark contains no analytics or tracking SDK of its own and we run no analytics service. The Google services
@@ -168,15 +173,18 @@
   <p>Your progress and purchase records stay on the phone and in Play Games saved progress until you delete them; the
   purchase codes stay there even after a refund. To remove your progress completely, clear the game's data (or
   uninstall it) on each of your phones and delete the game's data in Google Play Games settings. If you keep playing
-  while signed in on a phone that still has progress, the game will make a new cloud copy from it. Purchase history
+  while signed in on a phone that still has progress, the game will make a new cloud copy from it. If you install or
+  open the game again with the same Google account, Google Play gives back the purchases you still own with their
+  purchase codes, and the game saves them again (also in Play Games, if you are signed in). Purchase history
   stays in your Google Account under Google's rules; order records in the Play Console are kept as long as tax and
   accounting rules require.</p>
 
   <h2>Security</h2>
-  <p>The game's files are kept in Android's app-private storage, which other apps cannot read. Everything the game
-  sends to Google (purchases, Play Games saved progress and ranking, ads) travels encrypted over HTTPS. Letters you send
-  us and order records are kept only in our own Google accounts and are seen only by the
-  developer.</p>
+  <p>The game's files are kept in Android's app-private storage, which other apps cannot read. Google
+  encrypts Play Games data (saved progress and ranking) and AdMob data in transit; purchases go through Google Play's
+  own billing service. Letters you send us and order records stay in our own Google accounts (Gmail and the Play
+  Console), and only the developer sees them. We also keep short notes on letters (date, language, a short summary and topic, never email
+  addresses) and copies of public Google Play reviews in a private code repository, to see what players ask for; see <a href="#contact">Contact and problem reports</a>.</p>
 
   <h2>Children</h2>
   <p>Grid Spark is not directed at children under 13, and its Google Play audience is 13 and older. We do not
@@ -188,15 +196,22 @@
 
   <h2>Your choices and rights</h2>
   <p>You can use the game without purchases, without signing in to Google Play Games and without watching ads. Data held
-  by Google (purchases, Play Games, ads) is managed in your Google Account and Android settings, as described above. For
-  anything we hold (only letters you sent us), you can ask us to see, correct or delete it at the address below, and in
-  the EU/UK you may also complain to your data protection authority.</p>
+  by Google (purchases, Play Games, ads) is managed in your Google Account and Android settings, as described above. We hold
+  only this data about you: the order records Google Play shows us if you bought something (see
+  <a href="#purchases">Purchases</a>), letters you sent us, and our short notes on them (see
+  <a href="#contact">Contact and problem reports</a>). You can ask us to see, correct or delete them at the address
+  below; order records we must keep for tax and accounting rules are deleted when that time ends. In the EU/UK you may
+  also complain to your data protection authority.</p>
 
   <h2 id="contact">Contact and problem reports</h2>
   <p>The "Report a problem" button in the game's settings opens your own mail app with a letter to us that already holds the game's
   version and your phone's model and Android version; you see the letter and decide whether to send it. If you write to
-  us, we use your email and what you wrote only to answer you and fix the game, and delete it when it is no longer
-  needed.</p>
+  us, we use your email and what you wrote only to answer you and fix the game. We read letters, and public Google Play
+  reviews, with the help of automated tools (an AI assistant that reads our Gmail for us and writes a weekly summary
+  for the developer); nothing is sent to you without the developer's own approval. For each letter we keep a short
+  note (an id, date, language, a short summary and topic, without your email address) in a private repository. We
+  delete letters, and the notes on them, when they are no longer needed to answer you or fix what you reported, and
+  at your request.</p>
   <p>Questions about this policy: <a href="mailto:nitoriu.games@gmail.com">nitoriu.games@gmail.com</a></p>
 
   <footer>Grid Spark &middot; Privacy Policy</footer>
